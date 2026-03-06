@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anna Le Noire | Official Hotline 🌸</title>
+    <style>
+        :root {
+            --pink-bg: #fff0f3;
+            --pink-pastel: #ffb3c1;
+            --pink-main: #ff85a2;
+            --pink-hot: #ff4d6d;
+            --white: #ffffff;
+            --text: #5a5a5a;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: none; }
+
+        body {
+            background: var(--pink-bg);
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            margin: 0; padding: 20px;
+            display: flex; flex-direction: column; align-items: center;
+            min-height: 100vh; color: var(--text);
+        }
+
+        /* --- Header --- */
+        .header { margin-bottom: 20px; animation: slideDown 1s ease; }
+        .header h1 { color: var(--pink-hot); margin: 0; font-size: 1.6em; }
+
+        /* --- Avatar --- */
+        .avatar-container {
+            position: relative; cursor: pointer;
+            animation: bounce 2.5s infinite ease-in-out;
+            margin-bottom: 20px;
+        }
+        .avatar-img {
+            width: 140px; height: 140px; border-radius: 50%;
+            border: 8px solid var(--white);
+            box-shadow: 0 10px 25px rgba(255, 133, 162, 0.3);
+            object-fit: cover;
+        }
+        .bubble {
+            position: absolute; top: -40px; right: -20px;
+            background: var(--white); padding: 8px 15px; border-radius: 15px;
+            font-size: 0.75em; font-weight: bold; color: var(--pink-hot);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); display: none;
+        }
+
+        /* --- Widgets & Cards --- */
+        .card {
+            background: white; border-radius: 25px; padding: 15px;
+            width: 100%; max-width: 360px; margin-bottom: 15px;
+            box-shadow: 0 8px 20px rgba(255, 179, 193, 0.1);
+            border: 2px solid var(--pink-bg);
+        }
+
+        /* --- Custom Chat Box --- */
+        .chat-input {
+            width: 100%; border-radius: 15px; border: 1.5px solid var(--pink-pastel);
+            padding: 12px; font-family: inherit; resize: none; height: 70px;
+            font-size: 0.9em; margin-top: 10px;
+        }
+
+        /* --- Buttons Grid --- */
+        .grid-buttons {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+            width: 100%; max-width: 360px;
+        }
+        .btn-cute {
+            background: white; border: 2px solid var(--pink-pastel);
+            padding: 12px; border-radius: 20px; color: var(--pink-main);
+            font-weight: bold; cursor: pointer; font-size: 0.8em;
+            transition: 0.3s;
+        }
+        .btn-cute:active { background: var(--pink-pastel); color: white; }
+
+        .btn-main {
+            grid-column: span 2; background: var(--pink-hot);
+            color: white; border: none; padding: 15px;
+            border-radius: 25px; font-weight: bold; cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.3);
+            transition: 0.3s;
+        }
+        .btn-main:active { transform: scale(0.95); }
+
+        /* --- Animations --- */
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+        @keyframes slideDown { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .heart { position: fixed; pointer-events: none; animation: fly 1.5s linear forwards; z-index: 99; font-size: 20px; }
+        @keyframes fly { to { transform: translateY(-100vh) rotate(360deg); opacity: 0; } }
+    </style>
+</head>
+<body onclick="spawnHeart(event)">
+
+    <div class="header">
+        <h1>Anna Le Noire 🎀</h1>
+        <p style="font-size: 0.8em; color: #999;">Hotline Resmi Khusus Anna</p>
+    </div>
+
+    <div class="avatar-container" onclick="pokeAnna(event)">
+        <div class="bubble" id="chat-bubble">Auu! Jangan dicubit! 🌸</div>
+        <img src="https://i.imgur.com/Q1sFIGy.png" class="avatar-img" alt="Anna">
+    </div>
+
+    <div class="card" style="border: 2px dashed var(--pink-pastel);">
+        <h4 style="margin: 0; color: var(--pink-hot); font-size: 0.85em;">☕ Coffee Fortune Today</h4>
+        <div id="coffee-icon" style="font-size: 2.5em; cursor: pointer; margin: 5px 0;" onclick="getFortune()">☕</div>
+        <p id="fortune-text" style="font-size: 0.75em; color: #888; font-style: italic;">Ketuk kopinya untuk cek mood hari ini!</p>
+    </div>
+
+    <div class="card">
+        <h4 style="margin: 0; color: var(--pink-hot); font-size: 0.85em;">✉️ Pesan Rahasia ke Sheriff Mu</h4>
+        <textarea id="pesan-anna" class="chat-input" placeholder="Tulis sesuatu buat Micko..."></textarea>
+        <button class="btn-main" style="margin-top: 10px; padding: 10px; background: var(--pink-main);" onclick="kirimChatKustom()">KIRIM PESAN 🕊️</button>
+    </div>
+
+    <div class="grid-buttons">
+        <button class="btn-cute" onclick="kirimStatus('☕ Butuh Kopi')">☕ Butuh Kopi</button>
+        <button class="btn-cute" onclick="kirimStatus('💼 Lagi Sibuk')">💼 Lagi Sibuk</button>
+        <button class="btn-cute" onclick="kirimStatus('🌸 Mau Manja')">🌸 Mau Manja</button>
+        <button class="btn-cute" onclick="kirimStatus('🧸 Mau Peluk')">🧸 Mau Peluk</button>
+        <button class="btn-cute" onclick="kirimStatus('🍦 Mau Es Krim')">🍦 Mau Es Krim</button>
+        <button class="btn-cute" onclick="kirimStatus('😴 Mau Rehat')">😴 Mau Rehat</button>
+        
+        <button class="btn-main" onclick="pokeMicko(event)">👉 COLEK SHERIFF MU 🛡️</button>
+    </div>
+
+    <script>
+        const TOKEN = "8623548670:AAEtXCTS3qK0bpxJZuGFaQ1Djk9YNK6z5mU"; 
+        const CHAT_ID = "6375030733"; 
+
+        const fortunes = [
+            { icon: "🥤", name: "Sweet Ice", msg: "Hari ini bakal manis banget kayak kamu!" },
+            { icon: "☕", name: "Sheriff's Black", msg: "Micko pantau dari jauh biar aman ya." },
+            { icon: "🍹", name: "Lounge Spec", msg: "Ada kejutan kecil buatmu hari ini! ✨" },
+            { icon: "🍵", name: "Relaxing Tea", msg: "Tarik napas dulu, Manager hebat butuh istirahat." }
+        ];
+
+        function pokeAnna(e) {
+            e.stopPropagation();
+            const bubble = document.getElementById('chat-bubble');
+            bubble.style.display = 'block';
+            setTimeout(() => { bubble.style.display = 'none'; }, 2000);
+        }
+
+        function getFortune() {
+            const res = fortunes[Math.floor(Math.random() * fortunes.length)];
+            document.getElementById('coffee-icon').innerHTML = res.icon;
+            document.getElementById('fortune-text').innerHTML = `<b>${res.name}</b>: ${res.msg}`;
+            fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent("☕ INFO: Anna cek kopi: " + res.name + "")}`);
+        }
+
+        function kirimChatKustom() {
+            const isi = document.getElementById('pesan-anna').value;
+            if(!isi) return alert("Tulis dulu pesannya ya! 🌸");
+            
+            const format = `📩 PESAN MASUK:\n"${isi}"\n-- Dari Deputy Manager Lounge --`;
+            fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(format)}`)
+            .then(() => {
+                alert("Pesan rahasia sudah terkirim ke Micko! ✨");
+                document.getElementById('pesan-anna').value = "";
+            });
+        }
+
+        function kirimStatus(s) {
+            const format = `🎀 NOTIF STATUS: Anna sedang [${s}]`;
+            fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(format)}`)
+            .then(() => alert("Sinyal sudah sampai ke Sheriff Mu! ✨"));
+        }
+
+        function pokeMicko(e) {
+            e.stopPropagation();
+            fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent("🚨 COEL: Anna lagi kangen dan colek-colek Micko!")}`)
+            .then(() => alert("Sheriff Mu Udah Ke Colek! 👉🛡️"));
+        }
+
+        function spawnHeart(e) {
+            const h = document.createElement('div');
+            h.className = 'heart';
+            h.innerHTML = ['🌸','💖','✨','🎀','🍬'][Math.floor(Math.random()*5)];
+            h.style.left = e.clientX + 'px';
+            h.style.top = e.clientY + 'px';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 1500);
+        }
+    </script>
+</body>
+</html>
